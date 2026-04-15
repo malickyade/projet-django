@@ -1,0 +1,13 @@
+<h1>{{ object.titre }}</h1>
+
+<p>{{ object.contenu }}</p>
+
+{% if object.image %}
+<img src="{{ object.image.url }}" width="300">
+{% endif %}
+
+<p>Auteur : {{ object.auteur }}</p>
+
+<a href="{% url 'article_update' object.pk %}">Modifier</a>
+<a href="{% url 'article_delete' object.pk %}">Supprimer</a>
+<a href="/">Retour</a>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blog</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>📝 Mon Blog</h1>
+
+<a href="{% url 'article_create' %}">➕ Ajouter</a>
+
+{% for article in articles %}
+<div class="card">
+    <h2>{{ article.titre }}</h2>
+    <p>{{ article.contenu|truncatewords:20 }}</p>
+    <a href="{% url 'article_detail' article.pk %}">Lire plus</a>
+</div>
+{% endfor %}
+
+</body>
+</html>
